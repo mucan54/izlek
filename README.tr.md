@@ -40,6 +40,7 @@ SDK (KMP · Web · PostHog uyumlu istemciler)
 | [`ui/`](ui/README.md) | Yönetim arayüzü: insight'lar, panolar, flag'ler, kişiler, replay oynatıcı | TypeScript (Preact) |
 | [`sdk-web/`](sdk-web/README.md) | Web SDK (çekirdek 3,7 KB gzip), flags, replay | TypeScript |
 | [`sdk-kmp/`](sdk-kmp/README.md) | Kotlin Multiplatform SDK: core, flags, replay, örnekler | Kotlin |
+| [`sdk-flutter/`](sdk-flutter/README.md) | Flutter SDK: event toplama, kimlik, kalıcı kuyruk | Dart |
 | [`canary/`](canary/README.md) | Sentetik uçtan uca yoklayıcı (kayıp/çift/tazelik) | Go |
 | [`e2e/`](e2e/README.md) | Gerçek binary'lerle uçtan uca test | Node |
 | [`deploy/`](deploy/) | Yerel başlatıcı, Docker/Compose taslakları, Prometheus alarm kuralları | — |
@@ -86,6 +87,7 @@ go vet ./... && go test -race ./...                # ingest, control, canary, go
 (cd sdk-web && npm ci && npm test)                 # birim + gerçek Chromium + boyut bütçesi
 (cd ui && npm ci && npm test)                      # birim + sahte API'ye karşı tarayıcı testi
 (cd sdk-kmp && ./gradlew jvmTest)                  # KMP ortak kodu (JVM hedefi)
+(cd sdk-flutter && flutter test)                   # Flutter SDK: wire vektörleri, kuyruk, yaşam döngüsü
 node e2e/run.mjs && node e2e/run.mjs --s3          # gerçek binary'lerle tüm hat
 ```
 

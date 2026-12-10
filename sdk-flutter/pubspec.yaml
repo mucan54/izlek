@@ -1,0 +1,22 @@
+name: izlek
+description: Izlek analytics SDK for Flutter — event capture, identity and an on-disk queue over the LA1 wire format.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/mucan54/izlek/tree/main/sdk-flutter
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: '>=1.2.0 <2.0.0'
+  path_provider: ^2.1.0
+  package_info_plus: '>=8.0.0 <10.0.0'
+  device_info_plus: '>=10.1.0 <13.0.0'
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

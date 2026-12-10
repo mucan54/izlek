@@ -104,7 +104,7 @@ Flags with ordered rules, percentage rollouts, weighted variants and property co
 ## Architecture
 
 ```
- SDKs (Kotlin Multiplatform · Web · PostHog-compatible clients)
+ SDKs (Kotlin Multiplatform · Flutter · Web · PostHog-compatible clients)
         │  LA1 binary batches / PostHog JSON
         ▼
  ┌─────────────┐  fsync   ┌───────────┐  zstd    ┌──────────────────────────────────────┐
@@ -287,6 +287,18 @@ Analytics.identify("user-1017", mapOf("plan" to "pro"))
 Modules: `analytics-core`, `analytics-flags`, `analytics-replay`, optional `analytics-replay-compose`, and a test kit. The queue is an append-only file with checksummed records, so a process killed mid-write loses at most the record being written.
 
 > Only the **JVM target** has been compiled and tested here (108 tests, plus a sample app exercised by the end-to-end suite). The Android and iOS source sets exist but were never built on a device, and nothing is published to Maven or packaged as an XCFramework. See [`sdk-kmp/README.md`](sdk-kmp/README.md).
+
+### Flutter (Android, iOS, macOS, Windows, Linux)
+
+```dart
+await Izlek.init(token: 'pk_…', host: 'https://in.example.com');
+
+Izlek.capture('file_sent', {'bytes': 1024, 'files': 1});
+Izlek.screen('Settings');
+Izlek.identify('user-1017', {'plan': 'pro'});
+```
+
+Pure Dart core (`IzlekCore`, LA1 encoder byte-identical to the shared vectors) with a thin Flutter layer for device context and app lifecycle. Sealed batches are files named after their batch id and are re-sent with the same id after a restart. Events only: no flags or replay yet. Tested with `flutter test` (25 tests, including the wire vectors) and against a live ingestion host; not yet run on a physical device. Not on pub.dev: add it as a git dependency (`path: sdk-flutter`). See [`sdk-flutter/README.md`](sdk-flutter/README.md).
 
 ### PostHog-compatible clients
 
@@ -600,6 +612,7 @@ go vet ./... && go test -race ./...               # ingest, control, canary, sha
 (cd sdk-web && npm ci && npm test)                # unit + real Chromium + size budget
 (cd ui      && npm ci && npm test)                # unit + browser tests against a mock API
 (cd sdk-kmp && ./gradlew jvmTest)                 # KMP common code on the JVM target
+(cd sdk-flutter && flutter test)                  # Flutter SDK: wire vectors, queue, lifecycle
 node e2e/run.mjs && node e2e/run.mjs --s3         # the whole pipeline with the real binaries
 deploy/compose/smoke.sh && deploy/compose/smoke.sh coolify   # images + both compose files (needs Docker)
 ```

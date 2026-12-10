@@ -9,7 +9,7 @@ python3 spec/vectors/gen.py --check  # depodaki dosyalar güncel mi (CI)
 
 | Dosya | İçerik | Kim geçmeli |
 |---|---|---|
-| `wire.json` | LA1 batch: `valid` (mantıksal ↔ hex), `tolerant` (hex → mantıksal), `invalid` | KMP SDK, Web SDK (kodlama); Go ingestion (çerçeve); Rust codec (çözme + kodlama) |
+| `wire.json` | LA1 batch: `valid` (mantıksal ↔ hex), `tolerant` (hex → mantıksal), `invalid` | KMP SDK, Web SDK, Flutter SDK (kodlama); Go ingestion (çerçeve); Rust codec (çözme + kodlama) |
 | `clock.json` | Saat düzeltmesi girdi/çıktıları | Rust shipper |
 | `murmur3.json` | `murmur3_32` (seed 0) | KMP SDK, Web SDK, Rust (shard), Go (control) |
 | `flags.json` | Kural seti + değerlendirme örnekleri | KMP SDK, Web SDK |
